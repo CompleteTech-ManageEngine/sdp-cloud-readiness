@@ -1,10 +1,31 @@
-**CompleteTech LLC Skills** · [Start here](ONBOARDING.md) · [Agent instructions](SKILL.md) · [Branding](BRANDING.md) · [Skill library](https://github.com/CompleteTech-LLC/agentic-services-orchestrator-skill/blob/main/references/skill-family.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="sdp-cloud-readiness by CompleteTech LLC" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**CompleteTech ManageEngine Tools** · [All repositories](https://github.com/CompleteTech-ManageEngine) · [Docs](docs/) · [Contributing](CONTRIBUTING.md) · [Security](https://github.com/CompleteTech-ManageEngine/.github/blob/main/SECURITY.md)
+<!-- showcase:nav:end -->
+
+<div align="center">
 
 # ServiceDesk Plus Cloud Readiness
 
-<p align="center">
-  <img src="assets/logo.png" alt="CompleteTech LLC logo" width="260">
-</p>
+<!-- showcase:badges:start -->
+![Language Python](https://img.shields.io/badge/language-Python-1E3A8A)
+![Agent skill](https://img.shields.io/badge/agent%20skill-Claude%20%7C%20Codex-005ADD)
+![License MIT](https://img.shields.io/badge/license-MIT-64748B)
+<!-- showcase:badges:end -->
+
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=1f2fdfa0a70390e8fbb4d31d778d872ef692fbb69cfef94b35366f2d4e4f22a9 -->
+**Read-only ServiceDesk Plus on-premises assessment for cloud migration readiness**
+<!-- showcase:tagline:end -->
+
+</div>
+
+---
 
 A local, read-only assessment of ManageEngine ServiceDesk Plus on-premises before migration to ServiceDesk Plus Cloud. It discovers every accessible portal, collects inventory and metadata through reviewed GET requests, measures the evidence against documented Cloud migration limits, and produces offline reports that separate confirmed impact from what remains unknown. The same run also produces CompleteTech-branded client deliverables.
 
@@ -17,55 +38,6 @@ A CompleteTech LLC skill. This is an independent assessment tool, not a ManageEn
 Migration planning needs evidence, not assumptions. The scanner reads the source installation the way an administrator would, within the visibility of the integration keys provided, and records exactly what it could and could not establish. Every finding carries its evidence basis, affected and examined counts, coverage, and a recommended action; every gap is reported rather than hidden. The output answers three questions for each portal: what will be affected, what could not be assessed and why, and what still needs a vendor or owner decision.
 
 Part of the CompleteTech LLC skill library. The repository is also an agent skill. [SKILL.md](SKILL.md) instructs an agent to run the demonstration, hand the operator the live command, brand deliverables and summarize the outcome.
-
-## Skill Metadata
-
-| Item | Value |
-|---|---|
-| Skill key | `sdp-cloud-readiness` |
-| Version | `2.2.0` |
-| Runtime | `python3` (3.10 or newer), standard library only |
-| Optional | `openpyxl` for the branded workbook; `python-docx` for Word copies; Microsoft Edge or Google Chrome for branded PDFs |
-| Network | Only the ServiceDesk Plus host the operator names; GET requests through one global rate limiter |
-| Homepage | https://github.com/CompleteTech-ManageEngine/sdp-cloud-readiness |
-| License | Code, templates and documentation: MIT. Brand assets are reserved; see `BRAND_ASSETS.md` |
-| Install | Place the whole folder in the agent's skills directory as `sdp-cloud-readiness` (for Claude Code, `~/.claude/skills/sdp-cloud-readiness`) |
-
-## Workflow Diagram
-
-Source: [assets/diagrams/workflow.mmd](assets/diagrams/workflow.mmd).
-
-```mermaid
-flowchart LR
-  A[Host and hidden API keys] --> B[Portal discovery]
-  B --> C[GET-only module inventory and field metadata]
-  C --> D[Analysis against documented Cloud limits]
-  D --> E[Verified reports, manifest and ZIP]
-  E --> F{Brand file supplied?}
-  F -->|No| G[Unbranded evidence set]
-  F -->|Yes| H[Branded HTML, PDF and workbook]
-  classDef source fill:#eef2f6,stroke:#334155,color:#0f172a;
-  classDef gate fill:#fff7e6,stroke:#c97a12,color:#3d2600;
-  classDef output fill:#eefaf0,stroke:#2f8f46,color:#12351d;
-  class A,B,C,D,E source;
-  class F gate;
-  class G,H output;
-```
-
-## What It Does
-
-| Capability | Details |
-|---|---|
-| Portal discovery | Enumerates every visible ESM portal, or accepts an administrator-verified portal list when directory access is unavailable. No portal ID is guessed. |
-| Inventory and metadata | Requests, problems, changes, projects, releases, assets, computers, CIs and CI types, contracts, purchases, incident and service templates, sites, support groups, technicians, users, organization users, reports and field definitions, with paginated lists, sampled details and module-aware custom-field discovery. |
-| Migration analysis | Applies documented Cloud limits (history windows, attachment sizes, field lengths, option normalization, template complexity, duplicate identities and more) and classifies each finding as Confirmed impact, No issue observed, Unknown or Manual confirmation. |
-| Coverage accounting | Records per portal and module whether lists completed, which details were sampled, and the HTTP/SDP evidence behind every gap, with specific recovery guidance. |
-| Credentials | One key across portals, separate keys per instance (`--multi-key`, `--credential-file`, numbered `.env` slots), and separate directory and global credentials. Keys are never printed, saved or written to reports. |
-| Long assessments | Budgets on requests and time; `--checkpoint` saves sanitized progress at instance boundaries and `--resume` continues or retries selected instances. |
-| Reports | Offline HTML, Markdown, JSON and CSV, a vendor-questions document, sanitized diagnostics, a hash manifest and a verified ZIP. |
-| Effort estimate | An engagement `effort-estimate.json` produces a PERT estimate per Scope of Work deliverable, with quantities from the evidence, as an editable Excel workbook (live formulas, contingency, P80/P90) and as HTML, PDF, Word and Markdown. |
-| Scope of Work | An engagement `scope-of-work.md` in the assessment folder renders as branded HTML, PDF and editable Word, with names and evidence figures filled from placeholders. |
-| Branded deliverables | CompleteTech-branded report and vendor questions (HTML and PDF) and a findings and coverage Excel workbook on every run; an approved engagement brand or `--brand none` on request. |
 
 ## Quick Start
 
@@ -99,7 +71,58 @@ For repeated runs, fill the local `.env` beside the entry point. A first normal 
 | Check local report output | `--check-output` |
 | All options | `--help` |
 
-## Outputs
+## Workflow Diagram
+
+Source: [assets/diagrams/workflow.mmd](assets/diagrams/workflow.mmd).
+
+```mermaid
+flowchart LR
+  A[Host and hidden API keys] --> B[Portal discovery]
+  B --> C[GET-only module inventory and field metadata]
+  C --> D[Analysis against documented Cloud limits]
+  D --> E[Verified reports, manifest and ZIP]
+  E --> F{Brand file supplied?}
+  F -->|No| G[Unbranded evidence set]
+  F -->|Yes| H[Branded HTML, PDF and workbook]
+  classDef source fill:#eef2f6,stroke:#334155,color:#0f172a;
+  classDef gate fill:#fff7e6,stroke:#c97a12,color:#3d2600;
+  classDef output fill:#eefaf0,stroke:#2f8f46,color:#12351d;
+  class A,B,C,D,E source;
+  class F gate;
+  class G,H output;
+```
+
+## Notes
+
+### Skill Metadata
+
+| Item | Value |
+|---|---|
+| Skill key | `sdp-cloud-readiness` |
+| Version | `2.2.0` |
+| Runtime | `python3` (3.10 or newer), standard library only |
+| Optional | `openpyxl` for the branded workbook; `python-docx` for Word copies; Microsoft Edge or Google Chrome for branded PDFs |
+| Network | Only the ServiceDesk Plus host the operator names; GET requests through one global rate limiter |
+| Homepage | https://github.com/CompleteTech-ManageEngine/sdp-cloud-readiness |
+| License | Code, templates and documentation: MIT. Brand assets are reserved; see `BRAND_ASSETS.md` |
+| Install | Place the whole folder in the agent's skills directory as `sdp-cloud-readiness` (for Claude Code, `~/.claude/skills/sdp-cloud-readiness`) |
+
+### What It Does
+
+| Capability | Details |
+|---|---|
+| Portal discovery | Enumerates every visible ESM portal, or accepts an administrator-verified portal list when directory access is unavailable. No portal ID is guessed. |
+| Inventory and metadata | Requests, problems, changes, projects, releases, assets, computers, CIs and CI types, contracts, purchases, incident and service templates, sites, support groups, technicians, users, organization users, reports and field definitions, with paginated lists, sampled details and module-aware custom-field discovery. |
+| Migration analysis | Applies documented Cloud limits (history windows, attachment sizes, field lengths, option normalization, template complexity, duplicate identities and more) and classifies each finding as Confirmed impact, No issue observed, Unknown or Manual confirmation. |
+| Coverage accounting | Records per portal and module whether lists completed, which details were sampled, and the HTTP/SDP evidence behind every gap, with specific recovery guidance. |
+| Credentials | One key across portals, separate keys per instance (`--multi-key`, `--credential-file`, numbered `.env` slots), and separate directory and global credentials. Keys are never printed, saved or written to reports. |
+| Long assessments | Budgets on requests and time; `--checkpoint` saves sanitized progress at instance boundaries and `--resume` continues or retries selected instances. |
+| Reports | Offline HTML, Markdown, JSON and CSV, a vendor-questions document, sanitized diagnostics, a hash manifest and a verified ZIP. |
+| Effort estimate | An engagement `effort-estimate.json` produces a PERT estimate per Scope of Work deliverable, with quantities from the evidence, as an editable Excel workbook (live formulas, contingency, P80/P90) and as HTML, PDF, Word and Markdown. |
+| Scope of Work | An engagement `scope-of-work.md` in the assessment folder renders as branded HTML, PDF and editable Word, with names and evidence figures filled from placeholders. |
+| Branded deliverables | CompleteTech-branded report and vendor questions (HTML and PDF) and a findings and coverage Excel workbook on every run; an approved engagement brand or `--brand none` on request. |
+
+### Outputs
 
 | File | Purpose |
 |---|---|
@@ -114,17 +137,17 @@ For repeated runs, fill the local `.env` beside the entry point. A first normal 
 
 Exit code `0` means the reports were written and verified, not that migration is safe; `2` means the assessment is incomplete or was stopped; `1` is a startup or local output error.
 
-## Example
+### Example
 
 ![CompleteTech branded report preview](docs/images/example-branded-report.png)
 
 CompleteTech-branded report rendered from the synthetic demonstration for a fictional client. Unbranded examples: the [synthetic assessment](examples/synthetic-assessment/report.md) and the [recovery assessment](examples/recovery-assessment/report.md). Regenerate with `python .\sdp_cloud_readiness.py --demo --prepared-for "Northwind Health"`.
 
-## Branding
+### Branding
 
 Deliverables carry the CompleteTech LLC identity from the `completetech` preset ([templates/branding.completetech.json](templates/branding.completetech.json) and `assets/logo.png`): navy band, blue stripe, logo, prepared by/for block and footer. An approved engagement brand can be passed with `--brand`, and `--brand none` keeps only the unbranded evidence. Branded copies are rendered from the run's own evidence files and never modify the verified unbranded set. Layouts, tokens and logo rules are in [BRANDING.md](BRANDING.md).
 
-## Contents
+### Contents
 
 | Path | Purpose |
 |---|---|
@@ -145,11 +168,11 @@ Deliverables carry the CompleteTech LLC identity from the `completetech` preset 
 
 Further reading: [full usage guide](docs/guides/usage.md), [assess all portals](docs/guides/all-portals.md), [multiple credentials](docs/guides/multiple-credentials.md), [resume](docs/guides/resume.md), [coverage recovery](docs/guides/coverage-recovery.md), [branded deliverables](docs/guides/branded-deliverables.md), [Scope of Work](docs/guides/scope-of-work.md), [effort estimate](docs/guides/effort-estimate.md), [troubleshooting](docs/guides/troubleshooting.md), [Windows key input](docs/guides/windows-key-input.md) and the [documentation index](docs/README.md).
 
-## Printable Documentation
+### Printable Documentation
 
 `python .\tools\build_docs.py` renders this documentation (README, onboarding, every guide, branding and reference) as CompleteTech-branded HTML, PDF and Word, with a combined handbook, into `dist\docs\`. See [branded deliverables](docs/guides/branded-deliverables.md#printable-documentation).
 
-## Portable Release
+### Portable Release
 
 ```powershell
 python .\tools\build_release.py
@@ -158,7 +181,7 @@ python .\dist\sdp_cloud_readiness.pyz --version
 
 The build writes the portable app, source ZIP, Windows launchers, example HTML and checksums to `dist/`. Extract the ZIP for a complete runnable distribution; its launchers prefer the adjacent portable app.
 
-## Runtime Permissions
+### Runtime Permissions
 
 | Area | Runtime behavior |
 |---|---|
@@ -179,3 +202,21 @@ Reports still contain internal structure, identifiers, counts and configuration 
 ## License
 
 Code, templates, and documentation are licensed under the [MIT License](LICENSE). CompleteTech LLC names, logos, seals, and brand assets are reserved and are not licensed for reuse except to identify this project. See [BRAND_ASSETS.md](BRAND_ASSETS.md).
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->

@@ -1,0 +1,74 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "fingerprint": "1f004a30ee24c4fab2595c074cb3cfbb91d165c6dd0e36a0f6a8fb08d4807b53",
+ "inputs": {
+  "description": "Read-only ServiceDesk Plus on-premises assessment for cloud migration readiness",
+  "icon_sha256": null,
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": null,
+  "owner": "CompleteTech-ManageEngine",
+  "repo": "sdp-cloud-readiness",
+  "topics": [],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 89638,
+   "chips": [
+    {
+     "box": [
+      520,
+      243.0,
+      126.7,
+      38
+     ],
+     "kind": "key",
+     "source": "type",
+     "text": "Agent skill"
+    },
+    {
+     "box": [
+      658.7,
+      243.0,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      766.8,
+      243.0,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "1f004a30ee24c4fab2595c074cb3cfbb91d165c6dd0e36a0f6a8fb08d4807b53",
+   "icon_source": "org-mark",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1428476873,
+   "scale": 1,
+   "sha256": "b6880f423efd4d37542e0ac43b8d7d8e29c4ec5e0cf6ad7d4210eaa1263140aa"
+  },
+  "card.svg": {
+   "bytes": 19731,
+   "fingerprint": "1f004a30ee24c4fab2595c074cb3cfbb91d165c6dd0e36a0f6a8fb08d4807b53",
+   "repository_id": 1428476873,
+   "sha256": "2170af48dc34bfe246f82bdf7b7b4b4a25d79d3f08506ec546086853f4e2821e"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
