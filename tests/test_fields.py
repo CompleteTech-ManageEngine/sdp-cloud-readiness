@@ -483,9 +483,9 @@ class FieldDiscoveryTests(unittest.TestCase):
         self.assertEqual(engine.inventories["departments"].fields[0].module, "departments")
         self.assertEqual(engine.inventories["users"].status, "INCOMPLETE")
 
-    def test_ci_types_drive_exact_portal_scoped_metadata_registration(self):
+    def test_ci_type_catalog_drives_exact_portal_scoped_metadata_registration(self):
         response = {"metadata": metadata(field())}
-        data = {"cis": dataset(), "ci_types": dataset([
+        data = {"ci_types": dataset([
             {"id": "11", "api_plural_name": "cmdb"}, {"id": "12", "api_plural_name": "cmdb_server"}])}
         engine = FieldDiscovery(FakeClient([response, response]), "7", "IT", data)
         execute(engine)
@@ -493,16 +493,11 @@ class FieldDiscoveryTests(unittest.TestCase):
                          [("/cmdb/_metadata", "7", "ci_types"), ("/cmdb_server/_metadata", "7", "ci_types")])
         self.assertEqual([call["path"] for call in engine.client.calls], ["/cmdb/_metadata", "/cmdb_server/_metadata"])
         inventory = engine.inventories["cis"]
+        self.assertEqual(inventory.metadata_targets_successful, 2)
         self.assertTrue(inventory.form_scope_complete)
         self.assertFalse(inventory.registry_complete)
         self.assertEqual(inventory.fields[0].contexts,
                          [{"api_plural_name": "cmdb", "ci_type_id": "11"}, {"api_plural_name": "cmdb_server", "ci_type_id": "12"}])
-
-    def test_ci_type_catalog_alone_can_drive_metadata(self):
-        engine = FieldDiscovery(FakeClient([{"metadata": metadata(field())}]), "7", "IT",
-                                {"ci_types": dataset([{"api_plural_name": "cmdb_server", "id": "12"}])})
-        execute(engine)
-        self.assertEqual(engine.inventories["cis"].metadata_targets_successful, 1)
 
     def test_ci_metadata_does_not_guess_from_type_display_name_href_or_record_module(self):
         data = {"ci_types": dataset([{"id": "10", "name": "cmdb_server", "href": "/cmdb_server/_metadata"},
