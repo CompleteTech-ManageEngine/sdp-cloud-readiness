@@ -138,7 +138,7 @@ class ProgressTests(unittest.TestCase):
         private = "PRIVATE_SERVER_STRING"
         with contextlib.redirect_stdout(output):
             printer({"event": "phase", "phase": "details", "elapsed_seconds": 0})
-            for second in range(31):
+            for second in (14, 15, 16, 29, 30):
                 printer({"event": "wait", "elapsed_seconds": second, "remaining_seconds": 30 - second,
                          "requests": 10, "url": private, "message": private})
             printer({"event": "details", "elapsed_seconds": 30, "key": "requests", "details": 7})
@@ -147,7 +147,11 @@ class ProgressTests(unittest.TestCase):
             printer({"event": "collection", "key": private, "status": "partial", "records": 2,
                      "more_pages": False, "issues": [private], "elapsed_seconds": float("nan")})
         text = output.getvalue()
-        self.assertEqual(text.count("Paced wait before the next GET"), 2)
+        heartbeats = [line for line in text.splitlines() if "Paced wait before the next GET" in line]
+        self.assertEqual(
+            [line.strip().split(" elapsed", 1)[0] for line in heartbeats],
+            ["[00:15", "[00:30"],
+        )
         self.assertIn("7 successful detail reads", text)
         self.assertIn("Server rate limit; waiting at least 25 seconds before retrying", text)
         self.assertNotIn(private, text)
