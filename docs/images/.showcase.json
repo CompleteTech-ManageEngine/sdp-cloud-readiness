@@ -14,6 +14,18 @@
   "visibility": "public"
  },
  "outputs": {
+  "README.md": {
+   "bytes": 15273,
+   "fingerprint": "3ca45b5113c1bdb0a03c87f9bfb4919744acc952dd280025fed782d081eb3994",
+   "repository_id": 1428476873,
+   "sha256": "f0a341400639e7549ffb75a36995ea9ad324d2adfae53e3b7567aad1141cffcf",
+   "staged_description": {
+    "live_description_sha256": "d6de5ac36a2b0f6b780a95d13a4e4f8a286ac5b89baffac455b9a20e02155062",
+    "sha256": "72ddd9575c9638cc454cc107f5ff300fe4c87cf240da02e3376f51aac9517a32",
+    "text": "Check on-premises service desk inventory for cloud migration readiness with the CompleteTech LLC skill."
+   },
+   "tagline_sha256": "2ba265de90f629d5e52c930e6187f2ec87d4839a3a37cf6397a565c0cde55f3a"
+  },
   "banner.png": {
    "bytes": 89638,
    "chips": [
@@ -62,10 +74,15 @@
    "sha256": "b6880f423efd4d37542e0ac43b8d7d8e29c4ec5e0cf6ad7d4210eaa1263140aa"
   },
   "card.svg": {
-   "bytes": 19731,
-   "fingerprint": "1f004a30ee24c4fab2595c074cb3cfbb91d165c6dd0e36a0f6a8fb08d4807b53",
+   "bytes": 24571,
+   "fingerprint": "fe8fd8b4af99a60762cfdfdcbc1e7b54b34f1e1ac81615ff2f90082beb7f0c2a",
    "repository_id": 1428476873,
-   "sha256": "2170af48dc34bfe246f82bdf7b7b4b4a25d79d3f08506ec546086853f4e2821e"
+   "sha256": "3ee18bf36e56df6dc660257f0f2c9711164e1b1721aa12ffe8e082dd0e256856",
+   "staged_description": {
+    "live_description_sha256": "d6de5ac36a2b0f6b780a95d13a4e4f8a286ac5b89baffac455b9a20e02155062",
+    "sha256": "72ddd9575c9638cc454cc107f5ff300fe4c87cf240da02e3376f51aac9517a32",
+    "text": "Check on-premises service desk inventory for cloud migration readiness with the CompleteTech LLC skill."
+   }
   }
  },
  "schema": 1,

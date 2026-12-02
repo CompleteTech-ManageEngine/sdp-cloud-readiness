@@ -19,8 +19,8 @@
 <!-- showcase:badges:end -->
 
 <!-- showcase:tagline:start -->
-<!-- showcase:tagline:generated sha256=1f2fdfa0a70390e8fbb4d31d778d872ef692fbb69cfef94b35366f2d4e4f22a9 -->
-**Read-only ServiceDesk Plus on-premises assessment for cloud migration readiness**
+<!-- showcase:tagline:generated sha256=b4a854857c513f099e6d36a550909fa3a03b8a4ec5ac558afc0881741b0cc47b -->
+**Check on-premises service desk inventory for cloud migration readiness with the CompleteTech LLC skill.**
 <!-- showcase:tagline:end -->
 
 </div>
