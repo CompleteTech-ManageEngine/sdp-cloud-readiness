@@ -15,10 +15,10 @@
  },
  "outputs": {
   "README.md": {
-   "bytes": 15273,
+   "bytes": 15183,
    "fingerprint": "3ca45b5113c1bdb0a03c87f9bfb4919744acc952dd280025fed782d081eb3994",
    "repository_id": 1428476873,
-   "sha256": "f0a341400639e7549ffb75a36995ea9ad324d2adfae53e3b7567aad1141cffcf",
+   "sha256": "db54be05979910fbf2a4696598bbb95194ce79b75c78e6761aa3a0b6677d993f",
    "staged_description": {
     "live_description_sha256": "d6de5ac36a2b0f6b780a95d13a4e4f8a286ac5b89baffac455b9a20e02155062",
     "sha256": "72ddd9575c9638cc454cc107f5ff300fe4c87cf240da02e3376f51aac9517a32",

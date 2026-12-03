@@ -5,7 +5,7 @@
 <!-- showcase:banner:end -->
 
 <!-- showcase:nav:start -->
-**CompleteTech ManageEngine Tools** · [All repositories](https://github.com/CompleteTech-ManageEngine) · [Docs](docs/) · [Contributing](CONTRIBUTING.md) · [Security](https://github.com/CompleteTech-ManageEngine/.github/blob/main/SECURITY.md)
+**CompleteTech ManageEngine Tools** · [All repositories](https://github.com/CompleteTech-ManageEngine) · [Docs](docs/) · [Contributing](CONTRIBUTING.md)
 <!-- showcase:nav:end -->
 
 <div align="center">
